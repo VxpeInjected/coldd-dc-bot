@@ -11,13 +11,13 @@
       "line": true
     },
     {
-      "text": "Want to sell our products in your own store? Buy a **resell licence** for the product on **[coldd.dev](https://coldd.dev/shop/)**.\n\nEach licence covers **one product** and includes its **future updates**."
+      "text": "With **nearly 15,000 individual purchases**, coldd products are some of the **best performing on the market**. Buy a **resell licence** and sell them in your own store.\n\nEach licence covers **one product** and includes its **future updates**."
     },
     {
       "line": true
     },
     {
-      "text": "### How to get a licence\n1. Open our **[shop](https://coldd.dev/shop/)** and tick the **Resell Licenses** filter.\n2. Pick a product, select **Resell license** and check out.\n3. After checkout, fill in the short form with **where you will be selling** the product.\n\nYou do **not** need to contact us or open a ticket to buy a resell licence. Everything is done on the site."
+      "text": "### How to get a licence\n1. Browse our **[resell products](https://coldd.dev/shop/?resell=1)**.\n2. Pick a product, select **Resell license** and check out.\n3. After checkout, fill in the short form with **where you will be selling** the product.\n\nYou do **not** need to contact us or open a ticket to buy a resell licence. Everything is done on the site."
     },
     {
       "line": true
@@ -43,8 +43,8 @@
     {
       "buttons": [
         {
-          "label": "Browse Products",
-          "link": "https://coldd.dev/shop/"
+          "label": "Browse Resell Products",
+          "link": "https://coldd.dev/shop/?resell=1"
         },
         {
           "label": "Resell Licence Terms",

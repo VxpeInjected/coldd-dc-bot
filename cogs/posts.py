@@ -2,7 +2,8 @@
 
 Each post is a folder: posts/<name>/post.json holds {"channel_id": ...}, design.json holds the card (same
 "blocks" format as /embed) and its images sit beside it. Pushing a new folder posts it after the bot's
-auto-update; pushing a change edits the same message. Removing a folder leaves the message alone.
+auto-update; pushing a change edits the same message. Raising "resend" in post.json deletes the old message and
+sends a new one. Removing a folder leaves the message alone.
 """
 import asyncio
 import hashlib
@@ -25,10 +26,13 @@ POSTS_DIR = ROOT / "posts"
 STATE_FILE = ROOT / ".posted_embeds.json"
 
 
-def load_post(folder: Path, defaultColor: int) -> tuple[int, dict, str]:
-    channelId = json.loads((folder / "post.json").read_text(encoding="utf-8")).get("channel_id")
+def load_post(folder: Path, defaultColor: int) -> tuple[int, dict, str, int]:
+    settings = json.loads((folder / "post.json").read_text(encoding="utf-8"))
+    channelId, resend = settings.get("channel_id"), settings.get("resend", 0)
     if type(channelId) is not int or channelId <= 0:
         raise DesignError("post.json needs a channel_id.")
+    if type(resend) is not int:
+        raise DesignError("resend must be a whole number.")
     design = (folder / "design.json").read_bytes()
     images = {
         path.name: path.read_bytes() for path in sorted(folder.iterdir())
@@ -41,7 +45,7 @@ def load_post(folder: Path, defaultColor: int) -> tuple[int, dict, str]:
     digest = hashlib.sha256(design)
     for name, content in card["images"].items():
         digest.update(name.encode() + b"\0" + hashlib.sha256(content).digest())
-    return channelId, card, digest.hexdigest()
+    return channelId, card, digest.hexdigest(), resend
 
 
 class PostsCog(commands.Cog):
@@ -82,16 +86,23 @@ class PostsCog(commands.Cog):
         temp.replace(STATE_FILE)
 
     async def sync(self, folder: Path, state: dict) -> str:
-        channelId, card, digest = load_post(folder, loadEmbedColor())
+        channelId, card, digest, resend = load_post(folder, loadEmbedColor())
         known = state.get(folder.name) or {}
         if known.get("channel_id") != channelId:
             known = {}
-        if known.get("message_id") and known.get("hash") == digest:
+        replacing = bool(known.get("message_id")) and known.get("resend", 0) != resend
+        if known.get("message_id") and known.get("hash") == digest and not replacing:
             return "already posted"
         channel = self.bot.get_channel(channelId) or await self.bot.fetch_channel(channelId)
         nobody = discord.AllowedMentions.none()
 
         messageId = known.get("message_id")
+        if replacing:
+            try:
+                await channel.get_partial_message(messageId).delete()
+            except discord.NotFound:
+                pass
+            messageId, known = None, {}
         if not messageId and known.get("started"):
             # The bot stopped between sending and saving: find that message instead of sending a second one.
             since = datetime.fromtimestamp(known["started"], timezone.utc) - timedelta(seconds=30)
@@ -105,7 +116,7 @@ class PostsCog(commands.Cog):
                     attachments=card_files(card), view=card_layout(card), allowed_mentions=nobody)
             except discord.NotFound:
                 messageId = None
-        result = "updated"
+        result, sent = "updated", "resent" if replacing else "posted"
         if not messageId:
             state[folder.name] = {"channel_id": channelId, "started": datetime.now(timezone.utc).timestamp()}
             self.save(state)
@@ -115,8 +126,8 @@ class PostsCog(commands.Cog):
                 del state[folder.name]
                 self.save(state)
                 raise
-            messageId, result = message.id, "posted"
-        state[folder.name] = {"channel_id": channelId, "message_id": messageId, "hash": digest}
+            messageId, result = message.id, sent
+        state[folder.name] = {"channel_id": channelId, "message_id": messageId, "hash": digest, "resend": resend}
         self.save(state)
         return result
 
