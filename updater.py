@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / ".bot_update.json"
 # Files that belong to this server, never replaced or removed by an update.
 KEEP = {
-    ".env", ".passkey_ok", ".coldd_key", ".bot_update.json",
+    ".env", ".passkey_ok", ".coldd_key", ".bot_update.json", ".posted_embeds.json",
     "bot.log", "remindlist.json", "ping_on_join.json",
 }
 

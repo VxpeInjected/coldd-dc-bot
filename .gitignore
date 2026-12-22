@@ -8,3 +8,4 @@ __pycache__/
 .coldd_key
 .bot_update.json
 *.tmp-update
+.posted_embeds.json
