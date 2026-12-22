@@ -1,0 +1,62 @@
+{
+  "blocks": [
+    {
+      "image": "banner.png",
+      "alt": "coldd"
+    },
+    {
+      "text": "## <:coldd22:1571337228536381491> EARN WITH US"
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "Earn **30% of every sale** you bring in. Share a link to any of our products, and when someone buys that product through it, **you get paid**."
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "### How it works\n1. Sign in to **[coldd.dev](https://coldd.dev/)** and open your **[referral dashboard](https://coldd.dev/dashboard?panel=referrals)**.\n2. Pick a product and **copy your link**.\n3. Share it with your friends, community or followers.\n4. Earn **30%** of what they pay for that product.\n\nThe buyer must be **signed in to a coldd.dev account** for the sale to count."
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "### Getting paid\nYour earnings show up on your **[referral dashboard](https://coldd.dev/dashboard?panel=referrals)** and are held for **72 hours** after each sale. After that, press **Cash out** and choose how you want to be paid:\n- **USD sales:** sent to your **PayPal**\n- **Robux sales:** paid by buying a **gamepass** you own on Roblox\n- **Store credit:** spend either one on our site\n\nWe review and pay each cash out within around **72 hours**."
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "### You cannot\n- Earn from **your own purchases** or extra accounts\n- **Spam** your links or mislead people\n- Pretend to be **coldd** or our staff"
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "### Want to sell the products yourself?\nPurchase a **resell licence** and keep all of your sales: <#1584803250094219345>"
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "**Disclaimer:** This is only a summary and does not include the entire terms. Read the full referral rules in § 3.7 of our **[Terms of Service](https://coldd.dev/terms-of-service/)**."
+    },
+    {
+      "text": "> *Questions about referrals? Open a support ticket here:* <#1247414656860028938>"
+    },
+    {
+      "buttons": [
+        {
+          "label": "Get Your Link",
+          "link": "https://coldd.dev/dashboard?panel=referrals"
+        },
+        {
+          "label": "Terms of Service",
+          "link": "https://coldd.dev/terms-of-service/"
+        }
+      ]
+    }
+  ]
+}
