@@ -17,7 +17,7 @@ import discord
 from discord.ext import commands
 
 from bot_config import load_embed_color as loadEmbedColor
-from cogs.embeds import FILE_TYPES, DesignError, card_files, card_layout, parse_card
+from cogs.embeds import FILE_TYPES, OPEN_APP_ID, DesignError, card_files, card_layout, parse_card
 
 
 logger = logging.getLogger(__name__)
@@ -79,6 +79,22 @@ class PostsCog(commands.Cog):
                 logger.exception("Could not post %s", folder.name)
                 result = f"failed: {error}"
             print(f"[POSTS] {folder.name}: {result}", flush=True)
+
+    @commands.Cog.listener()
+    async def on_interaction(self, interaction: discord.Interaction) -> None:
+        if interaction.type is not discord.InteractionType.component:
+            return
+        if (interaction.data or {}).get("custom_id") != OPEN_APP_ID:
+            return
+        try:
+            await interaction.response.launch_activity()
+        except discord.HTTPException as error:
+            logger.warning("Could not open the app: %s", error)
+            try:
+                await interaction.response.send_message(
+                    "This could not open right now. Please try again in a moment.", ephemeral=True)
+            except discord.HTTPException:
+                pass
 
     def save(self, state: dict) -> None:
         temp = STATE_FILE.with_name(STATE_FILE.name + ".tmp-update")

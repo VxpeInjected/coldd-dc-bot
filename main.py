@@ -96,6 +96,19 @@ async def on_connect():
     print("[DISCORD] Gateway connected; waiting for READY event.", flush=True)
 
 
+async def sync_commands():
+    try:
+        await bot.tree.sync()
+    except discord.HTTPException as error:
+        # Discord refuses a list without the "Launch" command it made when Activities was turned on.
+        if error.code != 50240:
+            raise
+        current = await bot.http.get_global_commands(bot.application_id)
+        commandList = [command.to_dict(bot.tree) for command in bot.tree._get_all_commands(guild=None)]
+        commandList += [command for command in current if command.get("type") == 4]
+        await bot.http.bulk_upsert_global_commands(bot.application_id, commandList)
+
+
 @bot.event
 async def on_ready():
     global commandsSynced, restartPromptTask
@@ -103,7 +116,7 @@ async def on_ready():
     if not commandsSynced:
         print("[DISCORD] Syncing commands...", flush=True)
         try:
-            await asyncio.wait_for(bot.tree.sync(), timeout=30)
+            await asyncio.wait_for(sync_commands(), timeout=30)
         except asyncio.TimeoutError as error:
             raise TimeoutError(
                 "Discord slash-command synchronization timed out after 30 seconds."

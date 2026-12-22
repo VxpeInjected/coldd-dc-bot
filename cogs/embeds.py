@@ -21,6 +21,8 @@ from bot_config import (
 )
 
 
+# A card button with "app": true opens the bot's Discord Activity (the reviews page) instead of a link.
+OPEN_APP_ID = "coldd:open_app"
 logger = logging.getLogger(__name__)
 
 NO = "<:XXsmallBoldIcon:1572022926251925545>"
@@ -173,7 +175,11 @@ def parse_card(data: dict, images: dict[str, bytes], defaultColor: int) -> dict:
             for button in buttons:
                 if not isinstance(button, dict):
                     raise DesignError("Each button needs a label and a link.")
-                label, link = _text(button.get("label"), "Button text", 80), _link(button.get("link"), "Link")
+                label = _text(button.get("label"), "Button text", 80)
+                if button.get("app") is True:
+                    link = OPEN_APP_ID
+                else:
+                    link = _link(button.get("link"), "Link")
                 if not label or not link:
                     raise DesignError("Each button needs a label and a link.")
                 row.append((label, link))
@@ -184,6 +190,12 @@ def parse_card(data: dict, images: dict[str, bytes], defaultColor: int) -> dict:
         raise DesignError(f"The card has too much text ({letters} of 3900 characters).")
     card["images"] = {name: images[name] for name in images if name in used}
     return card
+
+
+def card_button(label: str, link: str) -> discord.ui.Button:
+    if link == OPEN_APP_ID:
+        return discord.ui.Button(label=label, style=discord.ButtonStyle.danger, custom_id=OPEN_APP_ID)
+    return discord.ui.Button(label=label, url=link)
 
 
 def build_container(card: dict) -> discord.ui.Container:
@@ -198,7 +210,7 @@ def build_container(card: dict) -> discord.ui.Container:
             items.append(discord.ui.Separator(visible=True, spacing=discord.SeparatorSpacing.small))
         else:
             items.append(discord.ui.ActionRow(
-                *(discord.ui.Button(label=label, url=link) for label, link in value[0])))
+                *(card_button(label, link) for label, link in value[0])))
     return discord.ui.Container(*items, accent_colour=discord.Colour(card["color"]))
 
 
