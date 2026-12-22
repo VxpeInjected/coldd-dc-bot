@@ -1,0 +1,22 @@
+{
+  "blocks": [
+    {"image": "banner.png", "alt": "coldd"},
+    {"text": "## <:coldd22:1571337228536381491> TERMS OF SERVICE"},
+    {"line": true},
+    {"text": "By using **[coldd.dev](https://coldd.dev/)**, buying our products or using our Discord server and support, you agree to our **[Terms of Service](https://coldd.dev/terms-of-service/)**.\n\nIf you bought a product from us on **another marketplace**, our Discord server, support and any files we send you are covered by these terms too."},
+    {"line": true},
+    {"text": "### You can\n- Use our products in **your own games and projects**\n- **Earn money** from those games and projects\n- **Edit** our products to suit your project\n- Let **your own team** work with them on your project"},
+    {"text": "### You cannot\n- **Share or leak** our products or their files, even if you have edited them\n- **Resell** our products without a **[resell licence](https://coldd.dev/resell-license/)**\n- Use our products in **commissions or projects for someone else**\n- Claim you **made or own** our products\n- **Share, sell or trade** your account or licences"},
+    {"line": true},
+    {"text": "### Refunds\nWe do **not** offer refunds for a change of mind or an accidental purchase. If a product is **broken or not as described**, contact us and we will help. Your consumer rights always apply. Read our full **[Refund Policy](https://coldd.dev/refund-policy/)**."},
+    {"text": "### Age\nYou must be **13 or older** to use our site or buy our products. If you are **under 18**, you need a parent or guardian's permission."},
+    {"line": true},
+    {"text": "Breaking these terms may lead to your **licence and downloads being revoked**, your account being closed or a **copyright takedown**.\n\n**Disclaimer:** This is only a summary and does not include the entire terms. **If anything here differs from the full terms, the full terms apply.** All customers must read and follow the full **[Terms of Service](https://coldd.dev/terms-of-service/)**."},
+    {"text": "> *Questions about our terms? Open a support ticket here:* <#1247414656860028938>"},
+    {"buttons": [
+      {"label": "Terms of Service", "link": "https://coldd.dev/terms-of-service/"},
+      {"label": "Refund Policy", "link": "https://coldd.dev/refund-policy/"},
+      {"label": "Privacy Policy", "link": "https://coldd.dev/privacy-policy/"}
+    ]}
+  ]
+}
