@@ -23,6 +23,10 @@
   "embeds": {
     "authorized_user_ids": [1253736765986967622, 1327350011054526505]
   },
+  "free_products": {
+    "channel_id": 1532633016592109708,
+    "check_minutes": 5
+  },
   "purge": {
     "staff_role_id": 1573818100246126703
   },

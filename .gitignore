@@ -9,3 +9,4 @@ __pycache__/
 .bot_update.json
 *.tmp-update
 .posted_embeds.json
+.free_products.json
