@@ -1,0 +1,37 @@
+{
+  "blocks": [
+    {
+      "image": "banner.png",
+      "alt": "coldd"
+    },
+    {
+      "text": "## <:coldd22:1571337228536381491> FREE PRODUCTS ACCESS"
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "Get access to our **free products** by subscribing to the **[coldd YouTube channel](https://www.youtube.com/@ColddDev)**."
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "### How to get access\n1. Subscribe to our **[YouTube channel](https://www.youtube.com/@ColddDev)**.\n2. Take a screenshot that clearly shows you are **subscribed**.\n3. Send your screenshot in <#1520491048345010308>.\n\nOur bot will **verify your proof automatically** and give you access."
+    },
+    {
+      "line": true
+    },
+    {
+      "text": "> *Need help? Open a support ticket here:* <#1247414656860028938>"
+    },
+    {
+      "buttons": [
+        {
+          "label": "Subscribe on YouTube",
+          "link": "https://www.youtube.com/@ColddDev"
+        }
+      ]
+    }
+  ]
+}
