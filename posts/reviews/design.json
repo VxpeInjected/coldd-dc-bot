@@ -1,7 +1,7 @@
 {
   "blocks": [
     {"image": "banner.png", "alt": "coldd"},
-    {"text": "We are one of the **largest stores in the industry**, boasting over **14,000 purchases**.\n\nSee all of our reviews here:"},
-    {"buttons": [{"label": "See Our Reviews", "app": true}]}
+    {"text": "We are one of the **largest stores in the industry**, boasting over **14,000 purchases**.\n\nSee all of our reviews **[here](https://coldd.dev/reviews/)**."},
+    {"buttons": [{"label": "See Our Reviews", "link": "https://coldd.dev/reviews/"}]}
   ]
 }
