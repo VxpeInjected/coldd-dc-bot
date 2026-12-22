@@ -1,0 +1,17 @@
+{
+  "blocks": [
+    {"image": "banner.png", "alt": "coldd"},
+    {"text": "## <:coldd22:1571337228536381491> HOW TO PURCHASE"},
+    {"line": true},
+    {"text": "Add what you want to your cart on **[coldd.dev](https://coldd.dev/coldd)** and open the checkout. Then follow the steps for **how you want to pay**."},
+    {"line": true},
+    {"text": "### Pay with USD\nWe accept **card, PayPal, crypto, Afterpay & more**.\nView all of our available payment methods here: <#1584152247292665986>\n\n1. Choose your country and payment method.\n2. Agree to the Terms of Service and press **Place order**.\n3. Finish the payment on the page that opens."},
+    {"line": true},
+    {"text": "### Pay with Robux\n1. Choose **Robux** and link your Roblox account.\n2. Agree to the Terms of Service and press **Place order**.\n3. Open the gamepass and buy it for the exact total, **on the account you linked**.\n4. Go back to the checkout and press **I've bought it**.\n-# Keep the checkout page open until your order is confirmed. Resell licences can't be bought with Robux."},
+    {"line": true},
+    {"text": "### Get your files\nYour download is ready as soon as your payment is confirmed. **Sign in before you buy** to download again from your dashboard. Guests can use the link in their confirmation email."},
+    {"line": true},
+    {"text": "> *Something went wrong? Open a support ticket here:* <#1247414656860028938>"},
+    {"buttons": [{"label": "Shop coldd.dev", "link": "https://coldd.dev/coldd"}]}
+  ]
+}
